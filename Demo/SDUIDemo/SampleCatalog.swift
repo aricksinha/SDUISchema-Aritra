@@ -16,7 +16,8 @@ enum SampleCatalog {
             samples: [button, normalButton, iconButton]
         ),
         SampleSection(id: "images", title: "Images", samples: [image, standaloneImage]),
-        SampleSection(id: "cards", title: "Cards", samples: [card, complexCards])
+        SampleSection(id: "cards", title: "Cards", samples: [card, complexCards]),
+        SampleSection(id: "accessibility", title: "Accessibility", samples: [accessibility])
     ]
 
     static var all: [ComponentSample] { sections.flatMap(\.samples) }
@@ -250,6 +251,39 @@ enum SampleCatalog {
             "children": [
               { "id": "t", "type": "text", "style": { "fontToken": "titleLarge" }, "props": { "content": "Tap to open the offer" } },
               { "id": "s", "type": "text", "props": { "content": "Tap the card content to see its action." } }
+            ]
+          }
+        }
+        """#
+    )
+
+    private static let accessibility = ComponentSample(
+        id: "accessibility",
+        title: "Accessibility",
+        json: #"""
+        {
+          "screenId": "a11y",
+          "structureVersion": 1,
+          "root": {
+            "id": "col", "type": "stack",
+            "layout": { "direction": "vertical", "spacingToken": "spacingMd", "alignment": "leading" },
+            "style": { "paddingToken": "spacingLg" },
+            "children": [
+              { "id": "h", "type": "text",
+                "style": { "fontToken": "titleLarge" },
+                "accessibility": { "isHeader": true },
+                "props": { "content": "Order summary" } },
+              { "id": "order", "type": "card", "actionId": "openOrder",
+                "layout": { "direction": "horizontal", "spacingToken": "spacingMd" },
+                "style": { "backgroundColorToken": "surfaceSecondary", "paddingToken": "spacingLg", "radiusToken": "radiusMd" },
+                "accessibility": { "label": "Order 1042, 3 items, arriving Tuesday", "hint": "Opens order details" },
+                "children": [
+                  { "id": "o1", "type": "text", "props": { "content": "Order #1042" } },
+                  { "id": "o2", "type": "text", "props": { "content": "3 items" } }
+                ] },
+              { "id": "deco", "type": "text",
+                "accessibility": { "hidden": true },
+                "props": { "content": "• • •" } }
             ]
           }
         }

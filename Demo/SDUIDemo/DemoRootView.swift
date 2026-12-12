@@ -647,11 +647,11 @@ private struct PreviewColumn: View {
 
             if node.accessibility != nil {
                 add(
-                    "Accessibility metadata is not applied",
+                    "Accessibility metadata is applied by the renderer",
                     "\(location).accessibility",
                     node,
-                    "The schema decodes accessibility metadata, but the current rendering pipeline does not yet apply it as SwiftUI accessibility modifiers.",
-                    "Do not rely on this metadata for VoiceOver behavior until an accessibility decorator is wired into NodeViewFactory."
+                    "The rendering pipeline applies accessibility labels, hints, header traits, and hidden state through A11yModifier.",
+                    "No fix is needed. Verify this node with VoiceOver: labels combine the node's children into one accessible element; hidden nodes are omitted from accessibility navigation."
                 )
             }
 
