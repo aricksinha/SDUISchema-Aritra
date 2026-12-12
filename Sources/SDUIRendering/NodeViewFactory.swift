@@ -35,5 +35,9 @@ func makeNodeView(
     if let actionID = node.actionID, renderer.appliesNodeTapAction {
         view = AnyView(view.modifier(TapActionModifier(actionID: actionID, dispatch: onAction)))
     }
+    
+    if let meta = node.accessibility, !meta.isEmpty {
+        view = AnyView(view.modifier(A11yModifier(meta: meta)))
+    }
     return view
 }
